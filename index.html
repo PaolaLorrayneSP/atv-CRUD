@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de Itens</title>
+</head>
+<body>
+    <script>
+        let itens = [];
+        let opcao = "";
+
+        while (opcao !== "5" && opcao !== null) {
+            opcao = prompt(
+                "CONTROLE DE ITENS\n\n" +
+                "1 - Adicionar item\n" +
+                "2 - Mostrar item(s)\n" +
+                "3 - Atualizar item\n" +
+                "4 - Remover item\n" +
+                "5 - Sair\n\n" +
+                "Escolha uma opção:"
+            );
+
+            if (opcao === "1") {
+                let novoItem = prompt("Digite o nome do item:");
+                if (novoItem) {
+                    itens.push(novoItem);
+                    alert("Item adicionado com sucesso!");
+                }
+            } 
+            else if (opcao === "2") {
+                if (itens.length === 0) {
+                    alert("Nenhum item cadastrado.");
+                } else {
+                    let tipo = prompt("1 - Mostrar todos os itens\n2 - Mostrar um item específico");
+
+                    if (tipo === "1") {
+                        let lista = "Itens cadastrados:\n";
+                        for (let i = 0; i < itens.length; i++) {
+                            lista += i + " - " + itens[i] + "\n";
+                        }
+                        alert(lista);
+                    } else if (tipo === "2") {
+                        let indice = Number(prompt("Digite o número (índice) do item:"));
+                        if (indice >= 0 && indice < itens.length) {
+                            alert("Item " + indice + ": " + itens[indice]);
+                        } else {
+                            alert("Item não encontrado.");
+                        }
+                    }
+                }
+            } 
+            else if (opcao === "3") {
+                if (itens.length === 0) {
+                    alert("Nenhum item cadastrado.");
+                } else {
+                    let lista = "Escolha o número do item para atualizar:\n";
+                    for (let i = 0; i < itens.length; i++) {
+                        lista += i + " - " + itens[i] + "\n";
+                    }
+                    let indice = Number(prompt(lista));
+
+                    if (indice >= 0 && indice < itens.length) {
+                        let novoValor = prompt("Digite o novo valor para o item:");
+                        if (novoValor) {
+                            itens[indice] = novoValor;
+                            alert("Item atualizado!");
+                        }
+                    } else {
+                        alert("Índice inválido.");
+                    }
+                }
+            } 
+            else if (opcao === "4") {
+                if (itens.length === 0) {
+                    alert("Nenhum item cadastrado.");
+                } else {
+                    let tipoRemover = prompt(
+                        "1 - Remover o primeiro item\n" +
+                        "2 - Remover o último item\n" +
+                        "3 - Remover um item específico"
+                    );
+
+                    if (tipoRemover === "1") {
+                        itens.shift();
+                        alert("Primeiro item removido!");
+                    } else if (tipoRemover === "2") {
+                        itens.pop();
+                        alert("Último item removido!");
+                    } else if (tipoRemover === "3") {
+                        let lista = "Escolha o número do item para remover:\n";
+                        for (let i = 0; i < itens.length; i++) {
+                            lista += i + " - " + itens[i] + "\n";
+                        }
+                        let indice = Number(prompt(lista));
+
+                        if (indice >= 0 && indice < itens.length) {
+                            itens.splice(indice, 1);
+                            alert("Item removido!");
+                        } else {
+                            alert("Índice inválido.");
+                        }
+                    }
+                }
+            } 
+            else if (opcao === "5") {
+                alert("Saindo do sistema...");
+            } 
+            else if (opcao !== null) {
+                alert("Opção inválida.");
+            }
+        }
+    </script>
+</body>
+</html>
